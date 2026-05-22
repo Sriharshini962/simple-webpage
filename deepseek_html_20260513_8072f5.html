@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bean & Bliss Coffee | Premium Craft Coffee</title>
+    <!-- Google Fonts: Elegant & Modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFF9F5;
+            color: #2E241F;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Color Variables */
+        :root {
+            --dark-brown: #4B2E2A;
+            --cream: #F5E6D3;
+            --white: #FFFFFF;
+            --warm-accent: #C67C4E;
+            --soft-gray: #F9F3ED;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.08);
+            --shadow-md: 0 12px 28px rgba(0,0,0,0.12);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* Navigation Bar - Sticky */
+        .navbar {
+            background: var(--dark-brown);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--cream);
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: var(--warm-accent);
+            font-family: 'Playfair Display';
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.6rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cream);
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #FFE0B5;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--cream);
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* mobile menu */
+        @media (max-width: 880px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 1.2rem;
+            }
+            .container {
+                padding: 0 24px;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(75,46,42,0.75), rgba(75,46,42,0.85)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&auto=format');
+            background-size: cover;
+            background-position: center 30%;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        .hero-content {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        .search-bar {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            background: white;
+            border-radius: 60px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+        .search-bar button {
+            background: var(--warm-accent);
+            border: none;
+            padding: 0 1.8rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1.1rem;
+        }
+        .search-bar button:hover {
+            background: #a55d34;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary, .btn-secondary {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: var(--warm-accent);
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .btn-primary:hover {
+            background: #b45f32;
+            transform: translateY(-3px);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark-brown);
+            transform: translateY(-3px);
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--dark-brown);
+        }
+        .section-sub {
+            text-align: center;
+            color: #7A5A4E;
+            margin-bottom: 3rem;
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .coffee-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+        }
+        .coffee-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+        .coffee-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+        .card-body h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .price {
+            font-weight: 700;
+            color: var(--warm-accent);
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        .rating {
+            color: #F4B642;
+            margin: 8px 0;
+        }
+        .btn-cart {
+            background: var(--dark-brown);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+        .btn-cart:hover {
+            background: var(--warm-accent);
+        }
+
+        /* Filters row */
+        .filters {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+        .filter-btn {
+            background: #EFE3D7;
+            border: none;
+            padding: 0.5rem 1.3rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--warm-accent);
+            color: white;
+        }
+
+        /* About / Contact / Login forms */
+        .two-col {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .two-col > div {
+            flex: 1;
+        }
+        .about-img img {
+            width: 100%;
+            border-radius: 32px;
+            box-shadow: var(--shadow-md);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #E2D4C8;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: white;
+        }
+        .login-card, .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+        .map {
+            border-radius: 24px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+        footer {
+            background: var(--dark-brown);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.4rem; }
+            section { padding: 50px 0; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Sticky Navigation Bar -->
+<nav class="navbar">
+    <div class="container nav-container">
+        <div class="logo">Bean & <span>Bliss</span> ☕</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#specialty">Specialty Coffee</a></li>
+            <li><a href="#bestselling">Best Selling</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#login">Login</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <!-- Home Section (Hero + intro) -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Brewed to Perfection, <br>Served with Love</h1>
+            <p>Discover the finest specialty coffee crafted for true coffee lovers.</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for coffee type, blend, or origin..." id="globalSearchInput">
+                <button onclick="alert('🔍 Search demo: ' + document.getElementById('globalSearchInput').value)"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="btn-group">
+                <a href="#shop" class="btn-primary">Explore Menu</a>
+                <a href="#" class="btn-secondary" onclick="alert('Order now feature — coming soon!')">Order Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Home Page Extra: Featured highlights & intro -->
+    <section style="padding-top: 20px;">
+        <div class="container">
+            <div class="two-col">
+                <div>
+                    <h2 class="section-title" style="text-align: left;">Artisan Roasts, Pure Joy</h2>
+                    <p>At Bean & Bliss, we believe every cup tells a story. Sourced from ethical farms and roasted in small batches, our beans bring warmth to your mornings.</p>
+                    <p>✨ Cozy atmosphere • Expert baristas • Single-origin excellence</p>
+                </div>
+                <div><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&auto=format" style="border-radius: 32px; width:100%; box-shadow:0 12px 24px rgba(0,0,0,0.1);" alt="coffee beans"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Speciality Coffee Page -->
+    <section id="specialty" style="background: var(--soft-gray);">
+        <div class="container">
+            <h2 class="section-title">☕ Specialty Coffee</h2>
+            <p class="section-sub">Premium single-origin & signature blends</p>
+            <div class="card-grid">
+                <div class="coffee-card"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&auto=format" alt="Ethiopia"><div class="card-body"><h3>Ethiopia Yirgacheffe</h3><p>Floral, jasmine, bergamot</p><div class="price">$16.99 / 250g</div></div></div>
+                <div class="coffee-card"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&auto=format" alt="Colombia"><div class="card-body"><h3>Colombia Huila</h3><p>Caramel, red apple, silky</p><div class="price">$15.50 / 250g</div></div></div>
+                <div class="coffee-card"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500&auto=format" alt="Sumatra"><div class="card-body"><h3>Sumatra Mandheling</h3><p>Earthy, dark chocolate, full body</p><div class="price">$17.99 / 250g</div></div></div>
+                <div class="coffee-card"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500&auto=format" alt="Costa Rica"><div class="card-body"><h3>Costa Rica Honey</h3><p>Stone fruit, honey sweetness</p><div class="price">$18.30 / 250g</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Selling + Rating + Add to Cart -->
+    <section id="bestselling">
+        <div class="container">
+            <h2 class="section-title">🌟 Best Selling Blends</h2>
+            <div class="card-grid">
+                <div class="coffee-card"><img src="https://images.unsplash.com/photo-1587045528096-bc5369e2cdd4?w=500&auto=format" alt="Bliss Signature"><div class="card-body"><h3>Bliss Signature Espresso</h3><p>Rich crema, dark chocolate notes</p><div class="price">$22.99 / bag</div><div class="rating">★★★★★ (4.9)</div><button class="btn-cart" onclick="alert('Added to cart: Bliss Signature Espresso')">Add to Cart 🛒</button></div></div>
+                <div class="coffee-card"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500&auto=format" alt="Vanilla Dream"><div class="card-body"><h3>Vanilla Bean Dream</h3><p>Subtle vanilla, smooth finish</p><div class="price">$19.49</div><div class="rating">★★★★☆ (4.7)</div><button class="btn-cart" onclick="alert('Added to cart: Vanilla Bean Dream')">Add to Cart 🛒</button></div></div>
+                <div class="coffee-card"><img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=500&auto=format" alt="Mocha"><div class="card-body"><h3>Mocha Velvet</h3><p>Chocolate + coffee perfection</p><div class="price">$21.00</div><div class="rating">★★★★★ (5.0)</div><button class="btn-cart" onclick="alert('Added to cart: Mocha Velvet')">Add to Cart 🛒</button></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Page with filter UI -->
+    <section id="shop" style="background: #FEF7F0;">
+        <div class="container">
+            <h2 class="section-title">🛒 Shop All Coffees</h2>
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterCoffee('all')">All</button>
+                <button class="filter-btn" onclick="filterCoffee('light')">Light Roast</button>
+                <button class="filter-btn" onclick="filterCoffee('medium')">Medium Roast</button>
+                <button class="filter-btn" onclick="filterCoffee('dark')">Dark Roast</button>
+            </div>
+            <div class="card-grid" id="shopGrid">
+                <!-- dynamic via JS but also have static items -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Page -->
+    <section id="about">
+        <div class="container two-col">
+            <div class="about-img"><img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=700&auto=format" alt="Cafe interior"></div>
+            <div><h2 class="section-title" style="text-align:left;">Our Story & Mission</h2><p>Founded in 2020, Bean & Bliss started as a small roastery with a mission: bring joy through every sip. We believe in sustainable sourcing and creating community around coffee.</p><p>🌱 Mission: To ethically craft the world’s finest coffee experiences while reducing environmental footprint. Our cafe is a haven for coffee lovers.</p><p>💛 Vision: A world where every coffee break brings bliss.</p></div>
+        </div>
+    </section>
+
+    <!-- Login Page (simple form) -->
+    <section id="login" style="background: var(--soft-gray);">
+        <div class="container" style="max-width: 520px;">
+            <div class="login-card">
+                <h2 style="text-align:center;">Welcome Back</h2>
+                <form onsubmit="event.preventDefault(); alert('Logged in demo (frontend only)');">
+                    <div class="form-group"><label>Email</label><input type="email" placeholder="coffee@beanbliss.com" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" placeholder="••••••" required></div>
+                    <button class="btn-primary" style="width:100%;">Login</button>
+                    <p style="text-align:center; margin-top:1rem;"><a href="#" style="color:var(--warm-accent);">Forgot password?</a></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page + Google Map embed -->
+    <section id="contact">
+        <div class="container">
+            <div class="two-col">
+                <div class="contact-card">
+                    <h3>☕ Get in Touch</h3>
+                    <form onsubmit="event.preventDefault(); alert('Message sent! We’ll reply soon.');">
+                        <div class="form-group"><input type="text" placeholder="Your Name" required></div>
+                        <div class="form-group"><input type="email" placeholder="Email Address" required></div>
+                        <div class="form-group"><textarea rows="4" placeholder="Tell us about your coffee dream..."></textarea></div>
+                        <button class="btn-primary" style="width:100%;">Send Message</button>
+                    </form>
+                    <div style="margin-top: 1.5rem;"><i class="fas fa-map-marker-alt"></i> 123 Bliss Lane, Coffee Valley, CA<br><i class="fas fa-phone"></i> +1 (555) 789-2345<br><i class="fas fa-envelope"></i> hello@beanbliss.com</div>
+                </div>
+                <div><div class="map"><iframe src="https://maps.google.com/maps?q=New%20York&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="350" style="border:0; border-radius:28px;" allowfullscreen="" loading="lazy"></iframe></div></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2025 Bean & Bliss Coffee — Sip, Savor, Celebrate.</p>
+    <p style="margin-top: 0.5rem;">Follow us: <i class="fab fa-instagram"></i> <i class="fab fa-twitter"></i> <i class="fab fa-facebook"></i></p>
+</footer>
+
+<script>
+    // Shop products array for filter demo
+    const allProducts = [
+        { name: "Ethiopia Light Roast", type: "light", price: "$18", img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=300&auto=format", desc: "Floral & bright" },
+        { name: "Colombia Medium", type: "medium", price: "$16", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=300&auto=format", desc: "Caramel smooth" },
+        { name: "Sumatra Dark Roast", type: "dark", price: "$19", img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=300&auto=format", desc: "Bold & earthy" },
+        { name: "Costa Rica Light", type: "light", price: "$21", img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=300&auto=format", desc: "Citrus honey" },
+        { name: "French Dark", type: "dark", price: "$17.5", img: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=300&auto=format", desc: "Smoky intensity" },
+        { name: "Breakfast Blend Medium", type: "medium", price: "$14.9", img: "https://images.unsplash.com/photo-1587045528096-bc5369e2cdd4?w=300&auto=format", desc: "Balanced & toasty" }
+    ];
+    function renderShop(filterType) {
+        const grid = document.getElementById('shopGrid');
+        if(!grid) return;
+        let filtered = filterType === 'all' ? allProducts : allProducts.filter(p => p.type === filterType);
+        grid.innerHTML = filtered.map(p => `
+            <div class="coffee-card">
+                <img src="${p.img}" alt="${p.name}" style="height:200px;">
+                <div class="card-body">
+                    <h3>${p.name}</h3>
+                    <p>${p.desc}</p>
+                    <div class="price">${p.price}</div>
+                    <button class="btn-cart" onclick="alert('Added to cart: ${p.name}')">Add to Cart</button>
+                </div>
+            </div>
+        `).join('');
+    }
+    window.filterCoffee = (type) => {
+        renderShop(type);
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+    };
+    // initial load
+    if(document.getElementById('shopGrid')) renderShop('all');
+
+    // Global Search hint 
+    const searchInput = document.getElementById('globalSearchInput');
+    if(searchInput) {
+        searchInput.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') alert(`🔍 Searching for: ${searchInput.value} (demo)`);
+        });
+    }
+</script>
+</body>
+</html>
